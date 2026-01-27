@@ -2,6 +2,7 @@ const matrixEl = document.querySelector(".matrix");
 const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 const text = matrixEl.textContent;
 let iteration = 0;
+let interval = null;
 function randomText() {
   const str = text
     .split("")
@@ -12,12 +13,17 @@ function randomText() {
       return characters.split("")[Math.floor(Math.random() * 52)];
     })
     .join("");
-  iteration += 0.2;
-  matrixEl.textContent = str;
+    matrixEl.textContent = str;
+  iteration += .4;
+
+  if (iteration >= text.length) {
+    clearInterval(interval);
+    interval = null;
+  }
 }
 
 matrixEl.addEventListener("mouseenter", () => {
-  setInterval(() => {
-    randomText();
-  }, 20);
+  if(interval) return;
+  iteration = 0;
+  interval = setInterval(randomText, 20);
 });
